@@ -175,6 +175,14 @@ curl -s -F "fichier=@/mnt/c/Users/HP/Pictures/Planning_ALX_AICE-6.png" http://lo
 
 > **Observation :** les logs affichent `Base et stockage prêts`, et `/sante` répond `{"base":"ok","stockage":"ok"}`. Trois fichiers sont déposés (identifiants 1, 2 et 3). L'erreur volontaire renvoie `{"erreur":"champ 'fichier' manquant"}`. L'image déposée est affichée par `http://127.0.0.1:5000/fichiers/3`, et le bucket `fichiers` apparaît dans la console MinIO.
 
+L'image déposée, relue depuis le bucket par l'API (`GET /fichiers/3`) :
+
+![Image servie par l'API](assets/api-image.png)
+
+Le bucket `fichiers` dans la console MinIO contient bien les trois objets :
+
+![Bucket fichiers dans MinIO](assets/minio-bucket.png)
+
 **Q1. Pourquoi ajouter un identifiant aléatoire (`uuid4`) devant le nom du fichier ?**
 Il rend chaque clé unique dans le bucket. Sans lui, deux étudiants qui déposeraient chacun `photo.jpg` auraient la même clé : le second fichier écraserait le premier, et la base contiendrait deux lignes pointant vers un seul objet.
 
