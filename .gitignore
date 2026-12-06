@@ -1,0 +1,6 @@
+.env
+session.log
+sorties.txt
+releve.txt
+session.log
+__pycache__/
